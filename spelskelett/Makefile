@@ -2,6 +2,9 @@
 # Makefile
 #
 
+#SFML
+SFML_ROOT = /opt/homebrew/Cellar/sfml/2.6.1
+
 # Folders
 SRC = src
 
@@ -44,6 +47,9 @@ $(OBJDIR)/Menu_State.o: $(SRC)/Menu_State.cpp dir
 
 $(OBJDIR)/Ball.o: $(SRC)/Ball.cpp dir
 	$(CCC) -I$(IDIR) $(CCFLAGS) -c $(SRC)/Ball.cpp -o $(OBJDIR)/Ball.o
+
+$(OBJDIR)/Ball.o: $(SRC)/Player.cpp dir
+	$(CCC) -I$(IDIR) $(CCFLAGS) -c $(SRC)/Player.cpp -o $(OBJDIR)/Player.o
 
 dir:
 	@mkdir -p $(OBJDIR)
