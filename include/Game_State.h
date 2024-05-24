@@ -60,5 +60,5 @@ private:
      */
     std::vector<Platform> platforms;
     std::vector<Enemy> enemies;
-
+    Jetpack jetpack;
 };

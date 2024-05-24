@@ -2,7 +2,7 @@
 #ifndef ITEM_H
 #define ITEM_H
 
-// #include "Object.h"
+#include "object.h"
 #include <chrono>
 #include <thread>
 #include <iostream>
@@ -12,73 +12,6 @@
 #include <SFML/Graphics.hpp>
 #include <map>
 #include <string>
-
-class AABB
-{
-    public:
-        AABB(float &xMin, float &xMax, float &yMin, float &yMax);
-        float xMin, xMax, yMin, yMax;
-        bool intersect(const AABB &other);
-
-    private:
-
-};
-
-class Object 
-{
-
-protected:
-    double gravity;
-    sf::Sprite sprite; // Grafikobjektet
-    sf::Vector2f position; // Objektets position
-
-public:
-    Object()
-        : gravity(0.2), sprite(), position()
-    {}
-
-    Object(double gravity, sf::Sprite sprite, sf::Vector2f const& position) 
-    : gravity(gravity), sprite{sprite}, position{position}
-    {}
-
-    virtual ~Object() = default;
-
-    // Virtuella funktioner som kan överskridas av härledda klasser
-    virtual void update() = 0;
-
-    virtual void render(sf::RenderTarget &target)
-    {
-        target.draw(sprite);
-    };
-
-
-    // Funktionsdeklarationer för kollision och positionering
-    sf::FloatRect get_hitbox() const {
-        // Returnerar objektets hitbox
-        return sprite.getGlobalBounds();
-    };
-
-    void set_spawn(const sf::Vector2f& position) {
-        // Sätter objektets spawnpunkt
-        this->position = position;
-        sprite.setPosition(position);
-    };
-
-    sf::Vector2f get_spawn() const {
-        // Returnerar objektets spawnpunkt
-        return position;
-    };
-
-    void set_position(const sf::Vector2f& position) {
-        // Sätter objektets position
-        this->position = position;
-        sprite.setPosition(position);
-    };
-
-
-};
-
-
 
 class Item : public Object
 {
@@ -120,7 +53,38 @@ public:
     sf::Sprite plat_sprite;
 };
 
+class Jetpack : public Item 
+{
+public: 
+    
+    Jetpack(sf::Vector2f position);
+    void update (double grav);
 
+    void render (sf::RenderTarget &target);
+    sf::FloatRect bounds () const;
+
+    sf::Vector2f getPos() const;
+
+    sf::Sprite get_sprite();
+
+    bool get_is_used();
+
+    void set_is_used();
+
+    void remove_is_used();
+
+    void set_ignore(bool boolean);
+
+    bool should_ignore();
+
+    void counter();
+
+private:
+    sf::Sprite jet_sprite;
+    bool is_used = false;
+    bool ignore = false;
+    int count = 0;
+};
 
 // class Jetpack : public Item {
 

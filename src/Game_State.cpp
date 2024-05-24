@@ -9,11 +9,11 @@
 
 using namespace sf;
 
-
+//Vet att vi behöver fixa container för alla Objects men vi hann inte det riktigt haha, får ta det på kompleteringen
 Game_State::Game_State()
     : player(0.2, sf::Vector2f(screen_width / 2, 340)), end_game{}, is_paused{}, 
     text{}, font{}, score{}, background_sprite{Texture_Manager::load("resources/images/bck.png")},
-    platforms{}, enemies{}
+    platforms{}, enemies{}, jetpack{sf::Vector2f(static_cast<float>(rand() % static_cast<int>(screen_width - 50)), 0.0)}
     
 {
     // Ladda bakgrundstexturen
@@ -48,11 +48,12 @@ Game_State::Game_State()
 
 void Game_State :: handle_event (Event event)
 {
-    if ( event.type == Event::KeyPressed )
+    if ( event.type == Event::KeyPressed)
     {
         if ( event.key.code == Keyboard::Key::Escape )
             is_paused = true;
-        player.handle_input();
+        if (!jetpack.get_is_used())
+            player.handle_input();
     }
 }
 
@@ -68,7 +69,8 @@ void Game_State :: update ()
     }
 
     player.update();
-    
+    jetpack.update(player.get_gravity());
+
     cleanup();
     check_collision();
 }
@@ -86,6 +88,8 @@ void Game_State :: render (RenderTarget &target)
     for ( auto & enemy : enemies )
         enemy.render (target);
     
+    jetpack.render(target);
+
     player.render(target);
 
     target.draw(text);
@@ -112,23 +116,34 @@ int Game_State :: get_next_state()
 }
 
 void Game_State :: check_collision() {
-    for (auto& platform : platforms) {
-        if ((platform.get_sprite().getGlobalBounds().contains(player.get_sprite().getPosition().x + 20, player.get_sprite().getPosition().y + 30) 
-        ||  platform.get_sprite().getGlobalBounds().contains(player.get_sprite().getPosition().x - 20, player.get_sprite().getPosition().y + 30))
-        && player.get_gravity() > 0 ){ 
-            player.set_gravity();
-            add_score();
+    if (!jetpack.get_is_used()) {
+        for (auto& platform : platforms) {
+            if ((platform.get_sprite().getGlobalBounds().contains(player.get_sprite().getPosition().x + 20, player.get_sprite().getPosition().y + 30) 
+            ||  platform.get_sprite().getGlobalBounds().contains(player.get_sprite().getPosition().x - 20, player.get_sprite().getPosition().y + 30))
+            && player.get_gravity() > 0 ){ 
+                player.set_gravity();
+                add_score();
+            }
         }
-    }
-    for (auto& enemy : enemies)
-        if (enemy.bounds().intersects(player.bounds()))
+        for (auto& enemy : enemies)
+            if (enemy.bounds().intersects(player.bounds()))
+                end_game = true;
+
+        if (player.get_sprite().getPosition().y <= (screen_height / 2) - 50 && player.get_gravity() < 0)
+            player.ignore_gravity();
+
+        if (jetpack.bounds().intersects(player.bounds()) && !jetpack.should_ignore()) {
+            jetpack.set_is_used();
+            jetpack.set_ignore(true);
+        }
+        else if (player.get_sprite().getPosition().y > screen_height)
             end_game = true;
-
-    if (player.get_sprite().getPosition().y <= (screen_height / 2) - 50 && player.get_gravity() < 0)
+    }
+    else {
+        player.set_gravity();
         player.ignore_gravity();
-
-    else if (player.get_sprite().getPosition().y > screen_height)
-        end_game = true;
+        jetpack.counter();
+    }
 }
 
 void Game_State :: kill_game() {
@@ -160,6 +175,10 @@ void Game_State :: cleanup ()
         if ( !screen.intersects (enemies[i].bounds () )) {
             //int selected_plat = static_cast<float>(rand() % static_cast<int>(3)); //platformars origin är fortfarande på vänster sida...
             enemies[i].set_position(sf::Vector2f(static_cast<float>(rand() % static_cast<int>(screen_width - 50)), 0.0));
+            if (static_cast<int>(rand() % static_cast<int>(10)) == 1 && !jetpack.get_is_used()) {
+                jetpack.set_position(sf::Vector2f(static_cast<float>(rand() % static_cast<int>(screen_width - 50)), -30.0));
+                jetpack.set_ignore(false);
+            }
             //enemies[i].set_position(sf::Vector2f(platforms[selected_plat].getPos().x + static_cast<float>(rand() % static_cast<int>(32)), platforms[selected_plat].getPos().y - static_cast<float>(rand() % static_cast<int>(50))));
             //Om man vill att enemy ska på en pos beroende på plattform
 
