@@ -42,7 +42,6 @@ Game :: Game (std::string const & title,
                                            std::make_unique<Pause_State>()}));
 }
 
-
 void Game :: start ()
 {
     // The clock is used to measure of long each iteration took

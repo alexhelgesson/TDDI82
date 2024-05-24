@@ -26,4 +26,5 @@ int const PAUSE_STATE{2};
 /*
  * define how many fps we want our program to run in.
  */
+
 double const fps { 60.0 };

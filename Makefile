@@ -2,6 +2,7 @@
 # Makefile
 #
 
+
 SFML_ROOT = /opt/homebrew/Cellar/sfml/2.6.1
 # Folders
 SRC = src
