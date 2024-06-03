@@ -88,10 +88,7 @@ void Game :: start ()
          * When all logic and rendering has been performed
          * we are now ready to update the current_state
          */
-        //  std::cout << "prev_Def" << std::endl;
         prev_state = current_state;
-
-        // std::cout << "get_next" << std::endl;
         current_state = states.at(current_state) -> get_next_state();
         if (prev_state == 0 && current_state == 1) {
             states.erase(1);

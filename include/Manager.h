@@ -1,11 +1,9 @@
-#ifndef MANAGER_H
-#define MANAGER_H
+#pragma once
 
 #include <SFML/Graphics.hpp>
 #include <string>
 #include <memory>
 #include <unordered_map>
-
 
 template <typename T>
 class Manager
@@ -18,4 +16,3 @@ public:
 using Texture_Manager = Manager<sf::Texture>;
 
 #include "Manager.tcc"
-#endif

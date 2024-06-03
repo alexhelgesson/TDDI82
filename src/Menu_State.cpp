@@ -39,7 +39,6 @@ Menu_State :: Menu_State ()
 
 /*
  * check for the 'enter' key.
- *
  * If it has been pressed we want to change to a new state.
  */
 void Menu_State :: handle_event (Event event)
@@ -64,9 +63,7 @@ void Menu_State :: handle_event (Event event)
 }
 
 void Menu_State :: update ()
-{
-
-}
+{}
 
 void Menu_State :: kill_game() {
     quit = true; 

@@ -1,5 +1,4 @@
-#ifndef GAME_H
-#define GAME_H
+#pragma once
 
 #include <SFML/Graphics.hpp>
 
@@ -94,4 +93,4 @@ private:
     void delay (sf::Clock & clock) const;
 };
 
-#endif // GAME_H
+

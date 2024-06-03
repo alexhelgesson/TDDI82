@@ -108,7 +108,14 @@
     "iomanip": "cpp",
     "ranges": "cpp",
     "cfenv": "cpp",
-    "cinttypes": "cpp"
+    "cinttypes": "cpp",
+    "object": "cpp",
+    "mixinvector": "cpp",
+    "fast_back_stack": "cpp",
+    "callback": "cpp",
+    "image": "cpp",
+    "camera": "cpp",
+    "ref_ptr": "cpp"
   },
   "C_Cpp_Runner.cCompilerPath": "gcc",
   "C_Cpp_Runner.cppCompilerPath": "g++",

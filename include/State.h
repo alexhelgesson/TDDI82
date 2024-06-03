@@ -1,5 +1,5 @@
-#ifndef STATE_H
-#define STATE_H
+#pragma once
+
 #include <SFML/Graphics.hpp>
 #include <string>
 
@@ -45,6 +45,7 @@ public:
      * otherwise return the current state
      */
     virtual int get_next_state() = 0;
+    
     virtual void kill_game() = 0;
     virtual bool should_kill() = 0;
 
@@ -52,4 +53,3 @@ public:
     bool quit = false;
 };
 
-#endif //STATE_H

@@ -1,34 +1,28 @@
 #include "Enemy.h"
-#include "constants.h"
-#include <SFML/Window/Keyboard.hpp>
-#include <string>
-#include <iostream>
 
-
-Enemy::Enemy(double gravity, const sf::Vector2f& position)
-            : Entity(gravity, position)
+Enemy::Enemy(double gravity, const sf::Vector2f& position, Player & player_in)
+            : Entity(gravity, position), player{player_in}
 {
     sprite.setTexture(Texture_Manager::load("resources/images/enemy.png"));
     sprite.setScale(0.05, 0.05);
     sprite.setOrigin(200.0, 200.0);
 }
 
-void Enemy::update(double Grav) {
-    // Update the player's position and state
+void Enemy::update() 
+{
+    double Grav {player.get_gravity()};
     gravity = (Grav > 0) ? 0 : -Grav * 1;
-    Entity::update(); // Call the base class update to apply gravity, etc.s
+    position.y += gravity;
     sprite.setPosition(position);
 }
 
-void Enemy::render(sf::RenderTarget &target) {
-    target.draw(sprite);
-}
-
-sf::FloatRect Enemy::bounds () const
-{
-    // get the hitbox of the sprite
-    sf::FloatRect bound = sprite.getGlobalBounds ();
-    bound.width -= 15;
-    bound.height -= 5;
-    return bound;
+void Enemy::handle_collision(std::unique_ptr<Object> & obj)  
+{   
+    auto player_in = dynamic_cast<Player*>(obj.get());
+    if(player_in != nullptr)
+    {
+        if (!player.is_it_flying())
+            player.set_death();
+    }
+        
 }

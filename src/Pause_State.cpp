@@ -70,9 +70,7 @@ void Pause_State :: handle_event (Event event)
 
 
 void Pause_State :: update ()
-{
-
-}
+{}
 
 void Pause_State :: render (RenderTarget & target)
 {

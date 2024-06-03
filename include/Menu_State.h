@@ -7,7 +7,7 @@ class Menu_State: public State
 {
 public:
     Menu_State ();
-
+    virtual ~Menu_State() = default;
     virtual void handle_event (sf::Event event) override;
     virtual void update () override;
     virtual void render (sf::RenderTarget & taget);
@@ -26,6 +26,7 @@ private:
      * It works like a sf::Sprite but represents text instead
      * of an image.
      */
+
     bool play;
     sf::Sprite sprite;
     sf::Texture texture;
@@ -33,11 +34,4 @@ private:
     sf::Texture quit_b;
     sf::RectangleShape Play_button;
     sf::RectangleShape Quit_button;
-
-
-    /*
-     * Flag to determine wheter or not the 'enter' key has been
-     * pressed (see Menu_State.cpp for details).
-     */
-  
 };

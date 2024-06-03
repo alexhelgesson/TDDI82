@@ -25,7 +25,7 @@ LDFLAGS += -L$(SFML_ROOT)/lib -lsfml-graphics -lsfml-audio -lsfml-window -lsfml-
 MAINFILE := main.cpp
 
 # Object modules
-OBJECTS =  $(OBJDIR)/main.o $(OBJDIR)/Game.o $(OBJDIR)/Game_State.o $(OBJDIR)/Menu_State.o $(OBJDIR)/Pause_State.o $(OBJDIR)/Entity.o $(OBJDIR)/Player.o $(OBJDIR)/Enemy.o $(OBJDIR)/Object.o
+OBJECTS =  $(OBJDIR)/main.o $(OBJDIR)/Game.o $(OBJDIR)/Game_State.o $(OBJDIR)/Menu_State.o $(OBJDIR)/Pause_State.o $(OBJDIR)/Entity.o $(OBJDIR)/Player.o $(OBJDIR)/Enemy.o $(OBJDIR)/Items.o
 
 # Main objective - created with 'make' or 'make main'.
 main: $(OBJECTS) Makefile 
@@ -47,8 +47,8 @@ $(OBJDIR)/Menu_State.o: $(SRC)/Menu_State.cpp dir
 $(OBJDIR)/Pause_State.o: $(SRC)/Pause_State.cpp dir 
 	$(CCC) -I$(IDIR) $(CCFLAGS) -c $(SRC)/Pause_State.cpp -o $(OBJDIR)/Pause_State.o
 
-$(OBJDIR)/Object.o: $(SRC)/Object.cpp dir
-	$(CCC) -I$(IDIR) $(CCFLAGS) -c $(SRC)/Object.cpp -o $(OBJDIR)/Object.o
+$(OBJDIR)/Items.o: $(SRC)/Items.cpp dir
+	$(CCC) -I$(IDIR) $(CCFLAGS) -c $(SRC)/Items.cpp -o $(OBJDIR)/Items.o
 
 $(OBJDIR)/Entity.o: $(SRC)/Entity.cpp dir
 	$(CCC) -I$(IDIR) $(CCFLAGS) -c $(SRC)/Entity.cpp -o $(OBJDIR)/Entity.o

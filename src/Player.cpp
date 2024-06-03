@@ -1,40 +1,43 @@
 #include "Player.h"
-#include "constants.h"
-#include <SFML/Window/Keyboard.hpp>
-#include <string>
-#include <iostream>
 
 Player::Player(double gravity, const sf::Vector2f& position)
-    : Entity(gravity, position), move_speed(3.0f), sprite{}
+    : Entity(gravity, position), move_speed(3.0f), dead{false}, using_jetpack{false}, score{0}
 {
-    sprite.setPosition(position);
+    // // // sprite.setPosition(position);
     sprite.setTexture(Texture_Manager::load("resources/images/player.png"));
 
     sprite.setOrigin(200.0, 200.0);
-    // Ändra storleken proportionellt, t.ex. halvera storleken
     sprite.setScale(0.15, 0.15);
    
 }
 
-void Player::update() {
-    // Update the player's position and state
+void Player::update() 
+{
     gravity += 0.4f;
 
-    // Allows the player to teleport from one side to the other
     if (position.x + 10 > screen_width)
         position.x = -45;
     if (position.x < -45)
         position.x = screen_width-10;
 
+    if (get_sprite().getPosition().y > screen_height)
+    {
+        set_death();
+    }
+    else if(get_sprite().getPosition().y <= screen_height / 2 && gravity < 0){
+        ignore_gravity();
+    }
+    else if (using_jetpack) {
+        ignore_gravity();
+    }
+
     handle_input();
-    Entity::update(); // Call the base class update to apply gravity, etc.s
+    position.y += gravity;
     sprite.setPosition(position);
-    // Entity::update(); // Call the base class update to apply gravity, etc.s
 }
 
-void Player::render(sf::RenderTarget &target) {
-    target.draw(sprite);
-}
+void Player::handle_collision(std::unique_ptr<Object> &) 
+{}
 
 void Player::handle_input() 
 {
@@ -48,23 +51,56 @@ void Player::handle_input()
     sprite.setPosition(position);
 }
 
-sf::Sprite Player::get_sprite() {
+sf::Sprite Player::get_sprite() 
+{
     return sprite;
 }
 
-double Player::get_gravity() {
+double Player::get_gravity() const 
+{
     return gravity;
 }
 
-void Player::set_gravity() {
+void Player::set_gravity() 
+{
     gravity = -10;
 }
 
-sf::FloatRect Player::bounds() {
-    return sprite.getGlobalBounds();
+bool Player::is_dead() const
+{
+    return dead;
 }
 
-void Player::ignore_gravity() {
+void Player::set_death() 
+{
+    dead = true;
+}
+
+void Player::ignore_gravity() 
+{
     position.y -= gravity;
     sprite.setPosition(position);
+}
+
+bool Player::is_it_flying() 
+{
+    return using_jetpack;
+}
+
+void Player::set_it_flying() 
+{
+    using_jetpack = true;
+}
+
+void Player::take_it_down()  
+{
+    using_jetpack = false;
+}
+
+void Player::add_score(int count) {
+    score += count;
+}
+
+int Player::get_score() {
+    return score;
 }
