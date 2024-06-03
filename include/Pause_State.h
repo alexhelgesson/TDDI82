@@ -8,7 +8,7 @@ class Pause_State: public State
 {
 public:
     Pause_State ();
-
+    ~Pause_State () = default;
     virtual void handle_event (sf::Event event) override;
     virtual void update () override;
     virtual void render (sf::RenderTarget & taget) override;

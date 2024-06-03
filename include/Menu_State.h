@@ -7,7 +7,7 @@ class Menu_State: public State
 {
 public:
     Menu_State ();
-    virtual ~Menu_State() = default;
+    ~Menu_State() = default;
     virtual void handle_event (sf::Event event) override;
     virtual void update () override;
     virtual void render (sf::RenderTarget & taget);
