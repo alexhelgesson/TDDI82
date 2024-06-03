@@ -16,9 +16,6 @@ protected:
     sf::Sprite sprite; // Grafikobjektet
     sf::Vector2f position; // Objektets position
 public:
-    Object()
-        : gravity(0.2), sprite(), position() {}
-
     Object(double gravity_in, sf::Vector2f const& position_in) 
         : gravity(gravity_in), sprite{}, position{position_in} {}
 

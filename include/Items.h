@@ -15,7 +15,6 @@ class Player;
 class Item : public Object
 {
 public:
-    Item() = default;
     Item(double gravity, sf::Vector2f const& position, Player & player_in) 
         :  Object{gravity, position}, player{player_in}{}
 
