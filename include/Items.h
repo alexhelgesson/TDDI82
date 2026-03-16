@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Game.h"
-#include "Object.h"
+#include "object.h"
 #include "Player.h"
 #include <chrono>
 #include <thread>
@@ -15,6 +15,8 @@ class Player;
 class Item : public Object
 {
 public:
+    Item() = default;
+
     Item(double gravity, sf::Vector2f const& position, Player & player_in) 
         :  Object{gravity, position}, player{player_in}{}
 

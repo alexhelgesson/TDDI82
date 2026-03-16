@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Manager.h"
-#include "Object.h"
+#include "object.h"
 
 class Entity : public Object 
 {
